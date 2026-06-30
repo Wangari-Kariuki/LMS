@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+        }
+        /* Welcome Section */
+        .welcome-section {
+            text-align: center;
+            color: white;
+            margin: 60px 0 40px 0;
+        }
+        .welcome-section h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        .welcome-section p {
+            font-size: 18px;
+            margin-bottom: 15px;
+            opacity: 1;
+            line-height: 1.6;
+            color: #ffffff;
+        }
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px 30px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .feature h3 {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .feature p {
+            font-size: 14px;
+            opacity: 1;
+            color: #ffffff;
+        }
+        /* CTA Buttons */
+        .cta-section {
+            text-align: center;
+            margin: 40px 0 60px 0;
+        }
+        .cta-section p {
+            color: #ffffff;
+            font-size: 18px;
+            margin-bottom: 25px;
+            font-weight: 500;
+            opacity: 1;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .cta-btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .cta-btn-primary {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .cta-btn-primary:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+        .cta-btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        .cta-btn-secondary:hover {
+            background-color: white;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+        /* Forms Container */
+        .forms-container {
+            display: none;
+            flex-direction: column;
+            gap: 40px;
+            margin: 40px 0;
+        }
+        .forms-container.show {
+            display: flex;
+        }
+        .forms-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        form {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 350px;
+        }
+        form h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 8px rgba(76, 175, 80, 0.2);
+        }
+        form button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        form button:hover {
+            background-color: #45a049;
+        }
+        .message {
+            margin: 15px 0;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        #register-message, #login-message, #logout-message {
+            color: green;
+            border: 1px solid green;
+            background-color: #f0f8f0;
+        }
+        .form-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+        .form-link a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .form-link a:hover {
+            text-decoration: underline;
+        }
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .back-link a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        #logout-form {
+            display: none;
+        }
+        @media (max-width: 768px) {
+            .welcome-section h1 {
+                font-size: 36px;
+            }
+            .features {
+                gap: 20px;
+            }
+            .feature {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h1>📚 Learning Management System</h1>
+            <p>Welcome to your online learning platform</p>
+            <p style="font-size: 16px; opacity: 0.9;">Learn new skills, track your progress, and compete with other learners</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <h3>📖 Learn</h3>
+                    <p>Access diverse courses and learning materials</p>
+                </div>
+                <div class="feature">
+                    <h3>📊 Track</h3>
+                    <p>Monitor your progress and achievements</p>
+                </div>
+                <div class="feature">
+                    <h3>🏆 Compete</h3>
+                    <p>View leaderboards and challenge yourself</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <p>Get started with your learning journey today</p>
+            <div class="cta-buttons">
+                <button class="cta-btn cta-btn-primary" onclick="showForms('signup')">Create Account</button>
+                <button class="cta-btn cta-btn-secondary" onclick="showForms('login')">Login</button>
+            </div>
+        </div>
+
+        <!-- Forms Container -->
+        <div class="forms-container" id="formsContainer">
+            <div class="forms-row">
+                <!-- REGISTER FORM -->
+                <form id="register-form">
+                    <h2>Sign Up</h2>
+                    <div id="register-message" class="message"></div>
+                    <input type="text" name="username" placeholder="Username" required>
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <input type="text" name="full_name" placeholder="Full Name" required>
+                    <button type="submit">Create Account</button>
+                    <div class="form-link">
+                        Already have an account? <a onclick="switchForm('login')">Login</a>
+                    </div>
+                </form>
+
+                <!-- LOGIN FORM -->
+                <form id="login-form" style="display:none;">
+                    <h2>Login</h2>
+                    <div id="login-message" class="message"></div>
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                    <div class="form-link">
+                        Don't have an account? <a onclick="switchForm('signup')">Sign Up</a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="back-link">
+                <a onclick="hideForms()">← Back to Home</a>
+            </div>
+        </div>
+
+        <!-- LOGOUT FORM -->
+        <form id="logout-form">
+            <h2>User Menu</h2>
+            <div id="logout-message" class="message"></div>
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+
+    <script>
+        // Toggle forms display
+        function showForms(type) {
+            const formsContainer = document.getElementById('formsContainer');
+            formsContainer.classList.add('show');
+            
+            const registerForm = document.getElementById('register-form');
+            const loginForm = document.getElementById('login-form');
+            
+            if (type === 'signup') {
+                registerForm.style.display = 'block';
+                loginForm.style.display = 'none';
+            } else if (type === 'login') {
+                registerForm.style.display = 'none';
+                loginForm.style.display = 'block';
+            }
+            
+            // Scroll to forms
+            setTimeout(() => {
+                formsContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+        
+        function switchForm(type) {
+            const registerForm = document.getElementById('register-form');
+            const loginForm = document.getElementById('login-form');
+            
+            if (type === 'signup') {
+                registerForm.style.display = 'block';
+                loginForm.style.display = 'none';
+            } else if (type === 'login') {
+                registerForm.style.display = 'none';
+                loginForm.style.display = 'block';
+            }
+        }
+        
+        function hideForms() {
+            const formsContainer = document.getElementById('formsContainer');
+            formsContainer.classList.remove('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+    
+    <script type="module" src="script.js"></script>
+</body>
+</html>
